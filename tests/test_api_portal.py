@@ -58,8 +58,6 @@ def test_fastapi_portal_endpoints():
     assert "<!DOCTYPE html>" in res_html.text
     assert "cortex-mcp" in res_html.text
 
-    # SSE requested on /mcp
+    # SSE requested on /mcp: no GET stream is offered (MCP Streamable HTTP), so 405
     res_sse = client.get("/mcp", headers={"Accept": "text/event-stream"})
-    assert res_sse.status_code == 200
-    assert "text/event-stream" in res_sse.headers["content-type"]
-    assert "event: endpoint" in res_sse.text
+    assert res_sse.status_code == 405
